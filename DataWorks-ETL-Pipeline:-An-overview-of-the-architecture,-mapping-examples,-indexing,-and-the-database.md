@@ -12,6 +12,6 @@ The DataWorks ETL pipeline currently supports:
 * Merging specific information between providers.  Specifically, we are able to capture information about Redivis variables even if we are using the preferred DataCite metadata record. We should be able to expand the properties that can be merged if we need to later.
 * Associating specific datasets with (fake) course ids, to demonstrate the ability of capturing information about which datasets are used for teaching.  
 
-The diagram below provides an overview of the main tasks and capabilities for the ETL pipeline. (View[ full diagram](https://miro.com/app/board/uXjVItZ4g84=/) in Miro).
+The diagram below provides an overview of the main tasks and capabilities for the ETL pipeline.   This image shows the full set of processes used to retrieve information from a single provider, transform, and then load that metadata into our Solr index. The rest of this document provides more explanation about the ETL processes supported by this infrastructure. (View[ full diagram](https://miro.com/app/board/uXjVItZ4g84=/) in Miro).
 
 ![DataWorks Architecture(2)](https://github.com/user-attachments/assets/7151b5c2-565a-4914-ac6e-20aa4589f6ec)
