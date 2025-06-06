@@ -16,3 +16,45 @@ The diagram below provides an overview of the main tasks and capabilities for th
 
 ![DataWorks Architecture(2)](https://github.com/user-attachments/assets/42e2a172-a056-4417-a749-27dca96291a3)
 
+# Infrastructure capabilities:
+* The system extracts metadata from SearchWorks, Redivis, DataCite, Zenodo, Dryad, and OpenAlex based on queries we have defined to retrieve datasets that may be affiliated with Stanford in some fashion. For SDR, we extract metadata for a hard-coded list of identifiers.  (This mechanism is explained further below). (Note: OpenAlex does not have an extraction job but we are able to extract the metadata from OpenAlex manually).
+* Affiliation queries vary by provider.  Relationships for which we query include: creators or creators that are affiliated with Stanford, datasets whose funders are Stanford, datasets published by SUL, and datasets whose creators or contributors are specified as Stanford.  Some queries use text string matching against “Stanford University” while others use RoR ids representing Stanford University.  
+* De-duplication occurs by selecting the dataset from the designated primary provider from a group of datasets with the same DOI or URL.  Deduplication allows the resulting UI to only have one dataset record per DOI or URL even though we have metadata from multiple providers for that dataset.  Based on feedback from the metadata group, we identified an order of preference for providers which we use during deduplication.  For example, since DataCite is preferred over Redivis for metadata, when the system encounters a Redivis dataset and a DataCite dataset with the same DOI, the system uses the DataCite metadata as the primary record.  Since the dataset is available via two different providers, the system also saves information about the providers and their related identifiers with the resulting deduplicated dataset.
+* The system also supports nascent metadata merging capabilities.  Given a list of properties that can be merged, once the primary dataset record has been chosen, the mergeable properties can be copied over from other providers’ metadata for that same DOI or URL.  Currently, we are using this ability only to support the merging of variables from Redivis records in the case where we have a DataCite record equivalent.  This method allows us to use the DataCite metadata for a Redivis DOI and also preserve the Redivis variable information as variables are not present in the DataCite schema.
+* The infrastructure also supports hard-coding lists of identifiers per provider.  In this manner, we are able to add datasets which may not result from specific queries but that we know are important.  We use this mechanism for identifying SDR datasets we would like to add to the system.  We were also able to identify which datasets listed in the OpenAlex query results were also in DataCite. Since DataCite provides descriptions via their API but OpenAlex does not provide any abstract information, we hard-coded the list of OpenAlex DOIs we knew were also in DataCite.
+* Additionally, we are able to support the inclusion of datasets that are not available via any API.  We define these datasets in YAML files conforming to the DataWorks schema.  These YAML files are then loaded into the system.  The provider is listed as “Local” for these cases.
+
+# Architecture, workflow, and data
+
+Below, we describe how metadata is extracted, transformed, and loaded in the Solr index through the execution of various jobs. 
+
+## Extraction
+
+![DataWorks Architecture](https://github.com/user-attachments/assets/27d5299c-31d9-41ff-89b6-2a89e460dd66)
+
+The Extract job retrieves metadata from the provider and then stores the full metadata records into the database.  Each provider has their own extraction class which is responsible for executing queries and retrieving full metadata records for the datasets in the results.  Some providers obtain only identifiers in their original queries, and then depend on a full metadata retrieval query for each identifier.  Other providers, like SearchWorks, can obtain all the metadata needed from the original query.  Database details are included in a section further below.
+
+Classes to look for in our code: 
+* app/services/clients: base implementation and provider-specific query logic.  
+* app/services/extractors: Provider-specific logic passes parameters to provider-specific clients and provides results back 
+* app/jobs/*_extract_job.rb: Provider-specific extraction job which calls the extractors, retrieves the results, and saves the metadata for that provider to the database.
+* config/datasets: Lists of identifiers to add for a given provider.  For example, config/datasets/sdr.yml lists the SDR druids we want to add to DataWorks
+
+Extraction jobs are scheduled via config/recurring.yml. They are spaced out on different days to allow for a full sequential set of extractions to occur before transformations are applied.
+
+## Transformation and loading
+
+![DataWorks Architecture(1)](https://github.com/user-attachments/assets/77caf643-fc24-45e2-9421-b93a96cff358)
+
+The Transform and load job retrieved metadata stored in the database, deduplicates records, converts the metadata from the designated primary provider into the DataWorks schema, then generates Solr documents that are loaded into the index.  Datasets are grouped by DOI or URL, designated as an external identifier in the code.  If datasets from multiple providers have the same DOI, then we use a list of provider preference to select the preferred provider’s metadata.  We capture providers and identifier information at this stage and send that along with the core metadata for that dataset.  We can also merge specific fields from other providers into the metadata we captured from the primary provider.  Currently, this functionality exists only for variables, so we can keep variables from Redivis even when we are using DataCite as the primary provider.
+
+Once datasets have been deduplicated and metadata merging has occurred, we can now transform the metadata into the DataWorks schema.  Each provider has their own code for transforming from their own metadata schema into the DataWorks schema.  After the transformed metadata has been validated against our schema, the process continues with converting the DataWorks schema metadata into a Solr record and loading that record into the index.
+
+Validation on each transformed record can succeed or fail, with different consequences based on whether or not the dataset DOI was already identified as one we should ignore.  In the simplest cases, when validation succeeds and the dataset is not in our ignore list, we continue on to the creation of a Solr document on the basis of this metadata.  If validation fails and the dataset is in our ignore list, we ignore the dataset and do not create a Solr document for this dataset.  If validation succeeds, and the dataset was in our ignore list, we trigger a Honeybadger notification without failing the job.  If validation fails, and the dataset was not in our ignore list, the job fails.  
+
+Classes to look for in our code:
+* app/services/dataworks_mappers: Provider-specific mapping from provider metadata schema to the DataWorks schema
+* app/services: transformer_loader, dataworks_transformer, and dataworks_validator help with deduplication, transforming metadata to the DataWorks schema, validating the metadata, and metadata merging. 
+* app/jobs/transform_load_job: the actual job that calls transformer_loader to begin the process described above
+* config/settings.yml: the ignore lists are found under provider names. E.g. “datacite:ignore:” lists all the DOIs we do not wish to include and that are returned from DataCite queries in the extraction step.
+
