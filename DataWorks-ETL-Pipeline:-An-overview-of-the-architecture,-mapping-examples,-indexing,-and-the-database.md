@@ -60,3 +60,31 @@ Classes to look for in our code:
 * app/jobs/transform_load_job: the actual job that calls transformer_loader to begin the process described above
 * config/settings.yml: the ignore lists are found under provider names. E.g. “datacite:ignore:” lists all the DOIs we do not wish to include and that are returned from DataCite queries in the extraction step.
 
+# Example mapping from provider to DataWorks schema
+Here is an example of mapping from Dryad to a DataWorks schema record, with the column on the left showing the original Dryad values and the result on the right showing the DataWorks schema result also in JSON format for consistency. We have also left out or truncated some values for readability.
+
+More details about how fields map across providers to the DataCite schema can be found in this spreadsheet: [Metadata and Data Curation: Iteration 1](https://docs.google.com/spreadsheets/d/1lPUzZFtViBY2YZyuu0T8DqnBsDWhWYrajp4G47HWHcE/edit?gid=652096169#gid=652096169) on the tab labeled ‘Schema Mapping V1’.
+
+# Index mapping overview
+Here is a breakdown of how information is mapped to various fields. Our indexing approach for this workcycle was aggressive in trying to map as many fields to facets as possible.  With the UI/UX workcycle, these decisions will likely change.  
+
+The table below shows how the information is mapped to one or more Solr fields, and whether the field will be available on item page (i.e. show), as a facet, and whether the value will be copied to the all text search which will allow matches to happen through the keyword search box. 
+
+# Database overview
+This overview section provides a quick view of the table structure for the dataworks_etl_rails_development database with some example data.  There are other databases in use that are needed for the SolidCable/SolidQueue configuration which are not described here.
+
+
+## Dataset records  
+This table contains the metadata from the provider for any given dataset. The modified token is specified by provider and allows the system to see whether or not to replace the metadata with an updated version upon running the extract job again. Modified tokens may be versions for some providers while they may be the source_md5 value also stored in the table for other providers.
+
+## Dataset record sets
+
+This table captures information about the extraction job for a particular provider along with the arguments that were sent to the extractor. For example, in the table below, we see the extraction job for Dryad ran using the Dryad Extractor code with the arguments for the Stanford University RoR id for affiliation.  We capture the arguments because the same extractor can have different arguments passed for different extraction jobs.  This information is used in the transformation step when we retrieve datasets from different providers and need to see which datasets are associated with which provider and which set of arguments. 
+
+## Dataset record associations
+This table associates a particular “dataset record set” with a given dataset record.  
+
+# SolidQueue/ActiveJobs
+As noted above, we are using SolidQueue in this project.  From our staging environment, the jobs Mission control page can be reached via “/jobs”.  We are using ActiveJobs and SolidQueue to handle our Extraction and TransformLoad job scheduling and execution.  config/recurring.yml has the list of jobs to be executed.  
+
+An emergent dependency between jobs is how we would like the extraction jobs to all finish before we execute the transform job. We are scheduling the extraction jobs, with one a day, with the transform and load job scheduled for the final day in the schedule.  
