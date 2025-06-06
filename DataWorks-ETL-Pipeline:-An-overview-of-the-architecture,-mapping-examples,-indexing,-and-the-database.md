@@ -140,12 +140,24 @@ This overview section provides a quick view of the table structure for the dataw
 ## Dataset records  
 This table contains the metadata from the provider for any given dataset. The modified token is specified by provider and allows the system to see whether or not to replace the metadata with an updated version upon running the extract job again. Modified tokens may be versions for some providers while they may be the source_md5 value also stored in the table for other providers.
 
+| id | provider | dataset\_id | modified\_token | doi | source\_md5 | source | created\_at | updated\_at |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| 18714 | dryad | doi:10.5061/dryad.q573n5tqm | 8 | 10.5061/dryad.q573n5tqm  | fbea105e33a3f4692e7819da21f764e2 | { "id": 126259,   "title": "Data from: Geography and ….} | 2025-05-14 18:36:01.348421 | 2025-05-14 18:36:01.348421 |
+
 ## Dataset record sets
 
 This table captures information about the extraction job for a particular provider along with the arguments that were sent to the extractor. For example, in the table below, we see the extraction job for Dryad ran using the Dryad Extractor code with the arguments for the Stanford University RoR id for affiliation.  We capture the arguments because the same extractor can have different arguments passed for different extraction jobs.  This information is used in the transformation step when we retrieve datasets from different providers and need to see which datasets are associated with which provider and which set of arguments. 
 
+| id | provider | complete | job\_id | created\_at | updated\_at | extractor | list\_args |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| 68 | dryad | true | "166297d5-c35b-4c7e-af49-f22b2c010efa" | 2025-05-14 18:35:18.39373 | 2025-05-14 19:03:01.181667 | Extractors::Dryad | {"affiliation":"https://ror.org/00f54p054"} |
+
 ## Dataset record associations
 This table associates a particular “dataset record set” with a given dataset record.  
+
+| dataset\_record\_set\_id | dataset\_record\_id | created\_at | updated\_at |
+| :---- | :---- | :---- | :---- |
+| 68 | 18714 | 2025-05-14 18:36:01.370631 | 2025-05-14 18:36:01.370631 |
 
 # SolidQueue/ActiveJobs
 As noted above, we are using SolidQueue in this project.  From our staging environment, the jobs Mission control page can be reached via “/jobs”.  We are using ActiveJobs and SolidQueue to handle our Extraction and TransformLoad job scheduling and execution.  config/recurring.yml has the list of jobs to be executed.  
