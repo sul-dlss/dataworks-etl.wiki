@@ -1,4 +1,6 @@
-# Overview (Also in [Google doc format](https://docs.google.com/document/d/1ZFktTryJDADyfP4P17W12uhXjrS8CJemwVNc73cJg50/edit?tab=t.0))
+# Overview 
+(This information is also available in [Google doc format](https://docs.google.com/document/d/1ZFktTryJDADyfP4P17W12uhXjrS8CJemwVNc73cJg50/edit?tab=t.0))
+
 We have an infrastructure that allows for scheduling the extraction of metadata from multiple medata providers.  The resulting metadata is mapped to the DataWorks schema, which is an extension of the DataCite schema, and then mapped to Solr documents in our DataWorks index.  An experimental prototype UI allows for reviewing the contents of the index. 
 
 The DataWorks ETL pipeline currently supports:
