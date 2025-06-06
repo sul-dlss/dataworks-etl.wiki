@@ -44,7 +44,7 @@ Extraction jobs are scheduled via config/recurring.yml. They are spaced out on d
 
 ## Transformation and loading
 
-![DataWorks Architecturet1](https://github.com/user-attachments/assets/286ee7e0-9bd4-4b06-8cc6-c33f721ccd8b)
+![DataWorks Architecturet11](https://github.com/user-attachments/assets/951cc0c5-4eea-4762-bf85-47032b031a8f)
 
 The Transform and load job retrieved metadata stored in the database, deduplicates records, converts the metadata from the designated primary provider into the DataWorks schema, then generates Solr documents that are loaded into the index.  Datasets are grouped by DOI or URL, designated as an external identifier in the code.  If datasets from multiple providers have the same DOI, then we use a list of provider preference to select the preferred provider’s metadata.  We capture providers and identifier information at this stage and send that along with the core metadata for that dataset.  We can also merge specific fields from other providers into the metadata we captured from the primary provider.  Currently, this functionality exists only for variables, so we can keep variables from Redivis even when we are using DataCite as the primary provider.
 
