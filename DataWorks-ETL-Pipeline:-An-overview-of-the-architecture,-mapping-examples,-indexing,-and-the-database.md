@@ -91,6 +91,48 @@ Here is a breakdown of how information is mapped to various fields. Our indexing
 
 The table below shows how the information is mapped to one or more Solr fields, and whether the field will be available on item page (i.e. show), as a facet, and whether the value will be copied to the all text search which will allow matches to happen through the keyword search box. 
 
+
+| Info | Solr field | Show | Facet | copied to all text search |
+| :---- | :---- | :---- | :---- | :---- |
+| id | Id (this is the DOI or URL with handling for special characters) | x |  |  |
+| access | access\_ssi | x | x |  |
+| provider | provider\_ssi | x | x |  |
+| provider identifiers | provider\_identifier\_ssi | x |  |  |
+| doi | doi\_ssi | x | x |  |
+| title | title\_tsim | x |  | x |
+| subtitle | subtitle\_tsim | x |  | x |
+| alternative title | alternative\_title\_tsim | x |  | x |
+| translated title | translated\_title\_tsim | x |  | x |
+| other title | other\_title\_tsim | x |  | x |
+| creators | creators\_ssim | x | x | x |
+|  | creators\_struct\_ss | x |  |  |
+| creators ids | creators\_ids\_sim |  | x |  |
+| funders | funders\_ssim | x | x | x |
+|  | funding\_references\_struct\_ss | x |  |  |
+| funders ids | funders\_ids\_sim |  | x | x |
+| url | url\_ss | x |  |  |
+| contributors | contributors\_ssim | x | x | x |
+|  | contributors\_ids\_ssim | x | x | x |
+|  | contributors\_struct\_ss |  |  |  |
+| publisher | publisher\_ssi | x | x | x |
+|  | publisher\_id\_sim |  | x |  |
+| related\_identifiers | related\_ids\_sim |  | x |  |
+|  | related\_identifiers\_struct\_ss | x |  |  |
+| publication year | publication\_year\_isi | x | x |  |
+| subjects | subjects\_ssim | x | x | x |
+| descriptions | descriptions\_tsim (abstract or no type) | x |  | x |
+|  | methods\_tsim (methods) | x |  | x |
+|  | other\_descriptions\_tsim (other descriptions) | x |  | x |
+| language | language\_ssi | x | x |  |
+| size | sizes\_ssm | x |  |  |
+| formats | formats\_ssim | x | x | x |
+| version | version\_ss | x |  |  |
+| rights | rights\_uris\_sim |  | x |  |
+|  | rights\_list\_struct\_ss | x |  |  |
+| affiliations of creators and contributors | affiliation\_names\_sim |  | x |  |
+| temporal\_coverage | temporal\_isim | x | x |  |
+
+
 # Database overview
 This overview section provides a quick view of the table structure for the dataworks_etl_rails_development database with some example data.  There are other databases in use that are needed for the SolidCable/SolidQueue configuration which are not described here.
 
