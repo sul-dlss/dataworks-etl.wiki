@@ -64,7 +64,7 @@ Classes to look for in our code:
 * config/settings.yml: the ignore lists are found under provider names. E.g. “datacite:ignore:” lists all the DOIs we do not wish to include and that are returned from DataCite queries in the extraction step.
 
 # Queries for retrieving Stanford affiliated data
-| Provider |  Retrieval criteria |
+| Provider | Retrieval criteria |
 | DataCite | * resource-type-id = 'dataset'|
 | Zenodo | |
 | Dryad | |
