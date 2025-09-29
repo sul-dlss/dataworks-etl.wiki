@@ -70,9 +70,9 @@ Classes to look for in our code:
 | Zenodo | <ul><li>type = 'dataset</li><li>creator's affiliation = 'Stanford University' </li></ul>|
 | Dryad | affiliation = Stanford RoR |
 | SearchWorks | <ul><li> Author = "Inter-university Consortium for Political and Social Research."</li><li> Access = Online</li><li> Format = Dataset</li></ul> | 
-| Redivis | |
-| SDR | | 
-| OpenAlex | |
+| Redivis | Retrieves datasets for all of the following: <ul><li> organization = "SUL"</li><li>organization = "StanfordPHS" </li><li> organization = "SDSS"</li></ul>|
+| SDR | Retrieve datasets from list of druids | 
+| OpenAlex | The works endpoint retrieves the datasets using the following filters: <ul><li>type = "dataset"</li><li>institutions.id = Stanford RoR</li></ul>|
 
 # Example mapping from provider to DataWorks schema
 Here is an example of mapping from Dryad to a DataWorks schema record, with the column on the left showing the original Dryad values and the result on the right showing the DataWorks schema result also in JSON format for consistency. We have also left out or truncated some values for readability.
