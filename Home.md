@@ -66,7 +66,7 @@ Classes to look for in our code:
 # Queries for retrieving Stanford affiliated data
 | Provider | Retrieval criteria |
 | :---- | :---- |
-| DataCite | <ul><li>resource-type-id = 'dataset'</li></li> creator or contributor is Stanford University: creator/creator name identifier = Stanford RoR OR creator/creator name string = "Stanford University </li></li> creator/contributor is affiliated with Stanford University: creator or contributor affiliation identifier = Stanford RoR OR creator/contributor affiliation name string = "Stanford University" </li></li> client id = 'sul.openneuro' to retrieven OpenNeuro datasets </li></li> provider id = "sul" to retrieve datasets uploaded by SUL| </ul>
+| DataCite | <ul><li>resource-type-id = 'dataset'</li><li> creator or contributor is Stanford University: creator/creator name identifier = Stanford RoR OR creator/creator name string = "Stanford University </li><li> creator/contributor is affiliated with Stanford University: creator or contributor affiliation identifier = Stanford RoR OR creator/contributor affiliation name string = "Stanford University" </li><li> client id = 'sul.openneuro' to retrieven OpenNeuro datasets </li><li> provider id = "sul" to retrieve datasets uploaded by SUL| </ul>
 | Zenodo | <ul><li>type = 'dataset</li><li>creator's affiliation = 'Stanford University' </li></ul>|
 | Dryad | affiliation = Stanford RoR |
 | SearchWorks | <ul><li> Author = "Inter-university Consortium for Political and Social Research."</li><li> Access = Online</li><li> Format = Dataset</li></ul> | 
