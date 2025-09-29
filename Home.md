@@ -66,11 +66,11 @@ Classes to look for in our code:
 # Queries for retrieving Stanford affiliated data
 | Provider | Retrieval criteria |
 | :---- | :---- |
-| DataCite | <ul><li>resource-type-id = 'dataset'</li><li> creator or contributor is Stanford University: creator/creator name identifier = Stanford RoR OR creator/creator name string = "Stanford University </li><li> creator/contributor is affiliated with Stanford University: creator or contributor affiliation identifier = Stanford RoR OR creator/contributor affiliation name string = "Stanford University" </li><li> client id = 'sul.openneuro' to retrieven OpenNeuro datasets </li><li> provider id = "sul" to retrieve datasets uploaded by SUL| </ul>
+| DataCite | Retrieve datasets where any of the following criteria are met: <ul><li>resource-type-id = 'dataset'</li><li> creator or contributor is Stanford University: creator/creator name identifier = Stanford RoR OR creator/creator name string = "Stanford University </li><li> creator/contributor is affiliated with Stanford University: creator or contributor affiliation identifier = Stanford RoR OR creator/contributor affiliation name string = "Stanford University" </li><li> client id = 'sul.openneuro' to retrieven OpenNeuro datasets </li><li> provider id = "sul" to retrieve datasets uploaded by SUL| </ul>
 | Zenodo | <ul><li>type = 'dataset</li><li>creator's affiliation = 'Stanford University' </li></ul>|
 | Dryad | affiliation = Stanford RoR |
-| SearchWorks | <ul><li> Author = "Inter-university Consortium for Political and Social Research."</li><li> Access = Online</li><li> Format = Dataset</li></ul> | 
-| Redivis | Retrieves datasets for all of the following: <ul><li> organization = "SUL"</li><li>organization = "StanfordPHS" </li><li> organization = "SDSS"</li></ul>|
+| SearchWorks | Retrieve datasets where all these conditions are met: <ul><li> Author = "Inter-university Consortium for Political and Social Research."</li><li> Access = Online</li><li> Format = Dataset</li></ul> | 
+| Redivis | Retrieves datasets for all of these organizations: <ul><li> organization = "SUL"</li><li>organization = "StanfordPHS" </li><li> organization = "SDSS"</li></ul>|
 | SDR | Retrieve datasets from list of druids | 
 | OpenAlex | The works endpoint retrieves the datasets using the following filters: <ul><li>type = "dataset"</li><li>institutions.id = Stanford RoR</li></ul>|
 
