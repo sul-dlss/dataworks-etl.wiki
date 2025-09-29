@@ -63,6 +63,16 @@ Classes to look for in our code:
 * app/jobs/transform_load_job: the actual job that calls transformer_loader to begin the process described above
 * config/settings.yml: the ignore lists are found under provider names. E.g. “datacite:ignore:” lists all the DOIs we do not wish to include and that are returned from DataCite queries in the extraction step.
 
+# Queries for retrieving Stanford affiliated data
+| Provider |  Retrieval criteria |
+| DataCite | |
+| Zenodo | |
+| Dryad | |
+| SearchWorks | | 
+| Redivis | |
+| SDR | | 
+| OpenAlex | |
+
 # Example mapping from provider to DataWorks schema
 Here is an example of mapping from Dryad to a DataWorks schema record, with the column on the left showing the original Dryad values and the result on the right showing the DataWorks schema result also in JSON format for consistency. We have also left out or truncated some values for readability.
 
