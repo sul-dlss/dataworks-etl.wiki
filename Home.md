@@ -66,7 +66,7 @@ Classes to look for in our code:
 # Queries for retrieving Stanford affiliated data
 | Provider | Retrieval criteria |
 | :---- | :---- |
-| DataCite | * resource-type-id = 'dataset' * z|
+| DataCite | resource-type-id = 'dataset' <br> creator or contributor is Stanford University: creator/creator name identifier = Stanford RoR OR creator/creator name string = "Stanford University <br> creator/contributor is affiliated with Stanford University: creator or contributor affiliation identifier = Stanford RoR OR creator/contributor affiliation name string = "Stanford University" <br> client id = 'sul.openneuro' to retrieven OpenNeuro datasets <br> provider id = "sul" to retrieve datasets uploaded by SUL|
 | Zenodo | |
 | Dryad | |
 | SearchWorks | | 
