@@ -66,13 +66,13 @@ Classes to look for in our code:
 # Queries for retrieving Stanford affiliated data
 | Provider | Retrieval criteria |
 | :---- | :---- |
-| DataCite | Retrieve datasets where all of the following criteria are met: <ul><li>resource-type-id = 'dataset'</li><li> Any of the following are true: <ul><li>creator or contributor is Stanford University: creator/creator name identifier = Stanford RoR OR creator/creator name string = "Stanford University </li><li> creator/contributor is affiliated with Stanford University: creator or contributor affiliation identifier = Stanford RoR OR creator/contributor affiliation name string = "Stanford University" </li><li> client id = 'sul.openneuro' to retrieven OpenNeuro datasets </li><li> provider id = "sul" to retrieve datasets uploaded by SUL| </ul></li></ul> |
+| DataCite | Retrieve datasets where all of the following criteria are met: <ul><li>resource-type-id = 'dataset'</li><li> Any of the following are true: <ul><li>creator or contributor is Stanford University: creator/creator name identifier = Stanford ROR OR creator/creator name string = "Stanford University </li><li> creator/contributor is affiliated with Stanford University: creator or contributor affiliation identifier = Stanford ROR OR creator/contributor affiliation name string = "Stanford University" </li><li> client id = 'sul.openneuro' to retrieven OpenNeuro datasets </li><li> provider id = "sul" to retrieve datasets uploaded by SUL| </ul></li></ul> |
 | Zenodo | <ul><li>type = 'dataset</li><li>creator's affiliation = 'Stanford University' </li></ul>|
-| Dryad | affiliation = Stanford RoR |
+| Dryad | affiliation = Stanford ROR |
 | SearchWorks | Retrieve datasets where all these conditions are met: <ul><li> Author = "Inter-university Consortium for Political and Social Research."</li><li> Access = Online</li><li> Format = Dataset</li></ul> | 
 | Redivis | Retrieves datasets for all of these organizations: <ul><li> organization = "SUL"</li><li>organization = "StanfordPHS" </li><li> organization = "SDSS"</li></ul>|
 | SDR | Retrieve datasets from list of druids | 
-| OpenAlex | The works endpoint retrieves the datasets using the following filters: <ul><li>type = "dataset"</li><li>institutions.id = Stanford RoR</li></ul>|
+| OpenAlex | The works endpoint retrieves the datasets using the following filters: <ul><li>type = "dataset"</li><li>institutions.id = Stanford ROR</li></ul>|
 
 # Example mapping from provider to DataWorks schema
 Here is an example of mapping from Dryad to a DataWorks schema record, with the column on the left showing the original Dryad values and the result on the right showing the DataWorks schema result also in JSON format for consistency. We have also left out or truncated some values for readability.
