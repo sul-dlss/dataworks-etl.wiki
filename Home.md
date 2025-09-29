@@ -65,7 +65,7 @@ Classes to look for in our code:
 
 # Queries for retrieving Stanford affiliated data
 | Provider |  Retrieval criteria |
-| DataCite | |
+| DataCite | * resource-type-id = 'dataset'|
 | Zenodo | |
 | Dryad | |
 | SearchWorks | | 
