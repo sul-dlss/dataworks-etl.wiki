@@ -5,7 +5,7 @@ We have an infrastructure that allows for scheduling the extraction of metadata 
 
 The DataWorks ETL pipeline currently supports:
 * The automated weekly extraction of metadata from these metadata providers using APIs: SDR, SearchWorks (ICPSR records), Zenodo, Dryad, Redivis, and DataCite.  We are also able to retrieve metadata from OpenAlex by explicitly requesting this metadata via the command line. This provider list is based on the project team’s suggestions.  We added OpenAlex to this list as this source had multiple Stanford affiliated datasets. 
-* The use of pre-specified queries or lists of identifiers to retrieve metadata from these providers.  Queries and lists vary by provider, with SDR extraction currently relying primarily on a pre-specified list with identifiers for popular or often used datasets via Globus.  In this manner, we support the inclusion of datasets based on three different scenarios: 
+* The use of pre-specified queries or lists of identifiers to retrieve metadata from these providers.  Queries and lists vary by provider, with SDR extraction currently relying primarily on a pre-specified list with identifiers for large datasets for which access was requested via Globus.  In this manner, we support the inclusion of datasets based on three different scenarios: 
   * When the datasets we wish to add are identified via queries
   * When we don’t have a query to retrieve datasets of interest but do know which datasets we want to include and an API exists for retrieving their metadata
   * When the metadata provider has both query and individual access API mechanisms, but we want to add datasets that are not returned in our queries 
