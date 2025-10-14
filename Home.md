@@ -145,6 +145,7 @@ The table below shows how the information is mapped to one or more Solr fields, 
 |  | rights\_list\_struct\_ss | x |  |  |
 | affiliations of creators and contributors | affiliation\_names\_sim |  | x |  |
 | temporal\_coverage | temporal\_isim | x | x |  |
+| variables | variables\_tsim | x | x | x |
 
 
 # Database overview
