@@ -25,7 +25,8 @@ The DataWorks ETL pipeline currently supports:
   * At the end of this process of transforming, enhancing and cleaning Solr documents, we add the resulting documents to the Solr index.     
 
 The diagram below provides an overview of the main tasks and capabilities for the ETL pipeline. This diagram shows the full set of processes used to retrieve information from a single provider, transform, and then load that metadata into our Solr index. The rest of this document provides more explanation about the ETL processes supported by this infrastructure. (View the [current version](https://miro.com/app/board/uXjVGZbSnT4=/) of this diagram.  An older version is available at this [diagram](https://miro.com/app/board/uXjVItZ4g84=/) in Miro).  
-![][image1]
+
+![DataWorks Architecture V2 - Frame 1](https://github.com/user-attachments/assets/aa0a1439-ae9d-4e5f-95dc-4f766e5c38da)
 
 **Infrastructure capabilities:**
 
@@ -44,8 +45,8 @@ The diagram below provides an overview of the main tasks and capabilities for th
 Below, we describe how metadata is extracted, transformed, and loaded in the Solr index through the execution of various jobs. 
 
 **Extraction**
+![dwextract](https://github.com/user-attachments/assets/db987212-1220-4917-b2cd-525b77a72aa6)
 
-![][image2]  
 The Extract job retrieves metadata from the provider and then stores the full metadata records into the database.  Each provider has their own extraction class which is responsible for executing queries and retrieving full metadata records for the datasets in the results.  Some providers obtain only identifiers in their original queries, and then depend on a full metadata retrieval query for each identifier.  Other providers, like SearchWorks, can obtain all the metadata needed from the original query.  Database details are included in a section further below.
 
 Classes to look for in our code: 
@@ -60,10 +61,9 @@ Extraction jobs are scheduled via config/recurring.yml. They are spaced out on d
 **Transformation and loading**
 
 The Transform and load job retrieved metadata stored in the database, deduplicates records, converts the metadata from the designated primary provider into the DataWorks schema, then generates Solr documents that are loaded into the index.  Datasets are grouped by DOI or URL, designated as an external identifier in the code.  If datasets from multiple providers have the same DOI, then we use a list of provider preference to select the preferred provider’s metadata.  We capture providers and identifier information at this stage and send that along with the core metadata for that dataset.  We can also merge specific fields from other providers into the metadata we captured from the primary provider.  Currently, this functionality exists only for variables, so we can keep variables from Redivis even when we are using DataCite as the primary provider.  
-![][image3]
 
-![][image4]  
-![][image5]  
+
+
 Once datasets have been deduplicated and metadata merging has occurred, we can now transform the metadata into the DataWorks schema.  Each provider has their own code for transforming from their own metadata schema into the DataWorks schema.  After the transformed metadata has been validated against our schema, the process continues with converting the DataWorks schema metadata into a Solr record and loading that record into the index.
 
 Validation on each transformed record can succeed or fail, with different consequences based on whether or not the dataset DOI was already identified as one we should ignore.  In the simplest cases, when validation succeeds and the dataset is not in our ignore list, we continue on to the creation of a Solr document on the basis of this metadata.  If validation fails and the dataset is in our ignore list, we ignore the dataset and do not create a Solr document for this dataset.  If validation succeeds, and the dataset was in our ignore list, we trigger a Honeybadger notification without failing the job.  If validation fails, and the dataset was not in our ignore list, the job fails.  
