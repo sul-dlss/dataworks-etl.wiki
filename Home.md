@@ -27,6 +27,7 @@ The DataWorks ETL pipeline currently supports:
 The diagram below provides an overview of the main tasks and capabilities for the ETL pipeline. This diagram shows the full set of processes used to retrieve information from a single provider, transform, and then load that metadata into our Solr index. The rest of this document provides more explanation about the ETL processes supported by this infrastructure. (View the [current version](https://miro.com/app/board/uXjVGZbSnT4=/) of this diagram.  An older version is available at this [diagram](https://miro.com/app/board/uXjVItZ4g84=/) in Miro).  
 
 ![DataWorks Architecture V2 - Frame 1](https://github.com/user-attachments/assets/aa0a1439-ae9d-4e5f-95dc-4f766e5c38da)
+([See image](https://github.com/user-attachments/assets/aa0a1439-ae9d-4e5f-95dc-4f766e5c38da))
 
 **Infrastructure capabilities:**
 
